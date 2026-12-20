@@ -1,0 +1,10 @@
+Flask>=3.0
+numpy
+scipy
+pandas
+scikit-learn
+joblib
+matplotlib
+reportlab
+pytest
+gunicorn

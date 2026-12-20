@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h3>Dashboard</h3><div class="row g-3 my-1">
+<div class="col-md-3"><div class="card p-3"><small>Total simulations</small><h4>{{ stats.n }}</h4></div></div>
+<div class="col-md-3"><div class="card p-3"><small>Average effective SNR</small><h4>{{ '%.1f dB'|format(stats.snr) if stats.snr is not none else '-' }}</h4></div></div>
+<div class="col-md-3"><div class="card p-3"><small>Avg BER (recommended)</small><h4>{{ '%.2e'|format(avg_ber) if avg_ber is not none else '-' }}</h4></div></div>
+<div class="col-md-3"><div class="card p-3"><small>Current link / modulation</small><h4>{% if recent %}{{ recent[0].quality }} / {{ recent[0].modulation }}{% else %}-{% endif %}</h4></div></div></div>
+{% for a in alerts %}<div class="alert alert-danger py-2"><i class="bi bi-exclamation-triangle"></i> {{ a.message }}</div>{% endfor %}
+<div class="card p-3"><h6>Recent simulations</h6><table class="table table-sm"><tr><th>ID</th><th>Time</th><th>Eff. SNR</th><th>Quality</th><th>Modulation</th></tr>
+{% for r in recent %}<tr><td><a href="{{ url_for('detail', sid=r.id) }}">{{ r.id }}</a></td><td>{{ r.created_at }}</td><td>{{ '%.1f'|format(r.effective_snr_db) }} dB</td><td>{{ r.quality }}</td><td>{{ r.modulation }}</td></tr>{% endfor %}</table></div>{% endblock %}

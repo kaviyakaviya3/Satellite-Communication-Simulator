@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h3>Simulation #{{ s.id }}</h3><div class="card p-3"><p>{{ s.created_at }} UTC &middot; Quality: <b>{{ p.quality }}</b> ({{ '%.2f'|format(p.confidence) }}) &middot; Effective SNR {{ '%.1f'|format(s.effective_snr_db) }} dB</p>
+<p class="small">SNR {{ s.snr_db }} dB, Tx {{ s.tx_power_w }} W, noise {{ s.noise_dbm }} dBm, {{ s.freq_ghz }} GHz, BW {{ s.bandwidth_mhz }} MHz, fading {{ s.fading_db }} dB, distance {{ s.distance_km }} km, weather {{ s.weather_db }} dB</p>
+<table class="table table-sm"><tr><th>Mod</th><th>Req SNR</th><th>BER</th><th>Mbps</th><th></th></tr>{% for m in mods %}<tr><td>{{ m.modulation }}</td><td>{{ '%.1f'|format(m.required_snr_db) }}</td><td>{{ '%.2e'|format(m.ber) }}</td><td>{{ '%.1f'|format(m.data_rate_mbps) }}</td><td>{{ 'recommended' if m.recommended }}</td></tr>{% endfor %}</table>
+<a href="{{ url_for('report', sid=s.id) }}" class="btn btn-outline-primary btn-sm">PDF report</a></div>{% endblock %}
