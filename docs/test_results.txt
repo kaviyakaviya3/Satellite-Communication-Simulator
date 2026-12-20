@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/p
+plugins: platformdirs-4.13.0
+collecting ... collected 17 items
+
+tests/test_all.py::test_register_login_logout PASSED                     [  5%]
+tests/test_all.py::test_register_validation PASSED                       [ 11%]
+tests/test_all.py::test_bad_login PASSED                                 [ 17%]
+tests/test_all.py::test_password_hashed PASSED                           [ 23%]
+tests/test_all.py::test_bpsk_known_value PASSED                          [ 29%]
+tests/test_all.py::test_ber_ordering PASSED                              [ 35%]
+tests/test_all.py::test_monte_carlo_matches_theory PASSED                [ 41%]
+tests/test_all.py::test_constellation_unit_energy PASSED                 [ 47%]
+tests/test_all.py::test_recommend_high_and_fallback PASSED               [ 52%]
+tests/test_all.py::test_validation_errors PASSED                         [ 58%]
+tests/test_all.py::test_ml_prediction PASSED                             [ 64%]
+tests/test_all.py::test_simulate_route_and_db PASSED                     [ 70%]
+tests/test_all.py::test_invalid_simulation_rejected PASSED               [ 76%]
+tests/test_all.py::test_poor_creates_alert PASSED                        [ 82%]
+tests/test_all.py::test_history_filter_and_delete PASSED                 [ 88%]
+tests/test_all.py::test_reports PASSED                                   [ 94%]
+tests/test_all.py::test_user_isolation PASSED                            [100%]
+
+============================== 17 passed in 3.01s ==============================

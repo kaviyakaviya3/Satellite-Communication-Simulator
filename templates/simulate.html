@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<h3>Communication Simulation</h3><form method="post" class="card p-3 mb-3"><div class="row g-2">
+{% for k, r in ranges.items() %}<div class="col-md-3"><label class="form-label small">{{ k }} ({{ r[2] }}), {{ r[0] }}..{{ r[1] }}</label><input class="form-control" name="{{ k }}" value="{{ vals[k] }}"></div>{% endfor %}</div>
+<div class="mt-3"><button class="btn btn-primary">Run simulation</button> <button name="random" value="1" class="btn btn-outline-secondary">Random channel</button></div></form>
+{% if res %}<div class="card p-3 mb-3"><h5>Result #{{ res.id }}: {{ res.quality }} ({{ '%.0f'|format(res.confidence*100) }}% model confidence) &middot; effective SNR {{ '%.1f'|format(res.effective_snr_db) }} dB</h5>
+<p class="mb-1"><b>Recommended: {{ res.recommended }}</b>{% if res.fallback %} (BPSK fallback){% endif %} - {{ res.reason }}</p>
+{% if res.quality == 'Poor' %}<div class="alert alert-danger">Alert: simulated link quality is Poor.</div>{% endif %}
+<table class="table table-sm"><tr><th>Mod</th><th>Req. SNR (dB)</th><th>Theory BER</th><th>Monte Carlo BER</th><th>Bits/Hz</th><th>Mbps</th><th>OK</th></tr>
+{% for t in res.table %}<tr {% if t.modulation == res.recommended %}class="table-success"{% endif %}><td>{{ t.modulation }}</td><td>{{ '%.1f'|format(t.required_snr_db) }}</td><td>{{ '%.2e'|format(t.ber) }}</td><td>{{ '%.2e'|format(t.mc_ber) }}</td><td>{{ '%.2f'|format(t.spectral_efficiency) }}</td><td>{{ '%.1f'|format(t.data_rate_mbps) }}</td><td>{{ 'yes' if t.feasible else 'no' }}</td></tr>{% endfor %}</table>
+<a class="btn btn-sm btn-outline-primary" href="{{ url_for('report', sid=res.id) }}">PDF report</a></div>
+<div class="row"><div class="col-md-8"><div class="card p-3"><canvas id="ber"></canvas></div></div><div class="col-md-4"><div class="card p-3"><canvas id="con"></canvas></div></div></div>
+<script>const P={{ plot|tojson }};const col=['#2563eb','#16a34a','#f59e0b','#dc2626'];
+new Chart(ber,{type:'line',data:{labels:P.x,datasets:Object.keys(P.curves).map((m,i)=>({label:m,data:P.curves[m],borderColor:col[i],pointRadius:0}))},options:{scales:{y:{type:'logarithmic',min:1e-9,max:1,title:{display:true,text:'BER (theory, AWGN, uncoded)'}},x:{title:{display:true,text:'Es/N0 (dB); current effective SNR = '+P.eff.toFixed(1)}}}}});
+new Chart(con,{type:'scatter',data:{datasets:[{label:'Received symbols ({{ res.recommended }})',data:P.const.map(p=>({x:p[0],y:p[1]})),pointRadius:2}]}});</script>{% endif %}{% endblock %}
